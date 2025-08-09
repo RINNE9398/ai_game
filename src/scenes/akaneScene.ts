@@ -1,6 +1,5 @@
 import * as Phaser from 'phaser';
-import akaneGeminiInit from '../akaneSetup.ts';
-import run from '../geminiSetup.ts';
+import akaneGeminiInit from '../akaneSetup';
 
 export default class akaneScene extends Phaser.Scene {
   cursors!: Phaser.Types.Input.Keyboard.CursorKeys;
@@ -21,6 +20,8 @@ export default class akaneScene extends Phaser.Scene {
   }
 
   create() {
+    // 設定
+    this.registry.set('akane_isFirst', true);
     // 背景画像
     this.add.image(0, 0, 'mainMenu').setOrigin(0, 0).setDisplaySize(1024, 768);
 
@@ -93,17 +94,4 @@ export default class akaneScene extends Phaser.Scene {
   }
 }
 
-async function asynctest() {
-  try {
-  await akaneGeminiInit("始めてください");
-  const reply = await run("趣味は何ですか");
-  console.log(reply);
-  console.log()
-  }
-
-  catch(error){
-    "エラーまたはトークン不足"
-  }
-}
-
-asynctest()
+akaneGeminiInit('始めましょう')

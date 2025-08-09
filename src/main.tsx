@@ -6,6 +6,7 @@ import mainMenu from './scenes/mainmenu.ts'
 import plologue from './scenes/plologue.ts'
 import selection from './scenes/selection.ts'
 import akaneScene from './scenes/akaneScene.ts'
+import akaneScene2 from './scenes/akaneScene2.ts'
 
 const config = {
   type: Phaser.AUTO,
@@ -18,6 +19,7 @@ const config = {
     plologue,
     selection,
     akaneScene,
+    akaneScene2,
   ],//ここにシーンを追加していきシーン側でthis scene start("")で読み込み
   backgroundColor: '#028af8',// 背景色
     scale: {
