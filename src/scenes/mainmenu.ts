@@ -1,5 +1,15 @@
 import * as Phaser from 'phaser';
 
+export const state = {
+  aoi_kurukuru: 0,
+};
+
+export function setAoiKurukuru(value: number) {
+  state.aoi_kurukuru = value;
+}
+
+setAoiKurukuru(0); // 初期値は0
+
 export default class MainMenu extends Phaser.Scene {
   cursors!: Phaser.Types.Input.Keyboard.CursorKeys;
   enterKey!: Phaser.Input.Keyboard.Key;

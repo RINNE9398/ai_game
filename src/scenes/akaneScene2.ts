@@ -1,6 +1,7 @@
 import * as Phaser from 'phaser';
 import akaneGeminiInit from '../akaneSetup.ts';
 import run from '../geminiSetup.ts';
+import {state} from './mainmenu.ts';
 
 // グローバル好感度
 let akaneAffinity: number = 0;
@@ -24,12 +25,54 @@ export default class akaneScene2 extends Phaser.Scene {
   preload() {
     this.load.image("seaside", "./assets/Pier-in-a-port-town1.jpg");
     this.load.audio("ripples", "砂浜の波の音.mp3");
+    this.load.spritesheet('aoi_dash', '/assets/aoi_dash.png', {
+      frameWidth: 1080,
+      frameHeight: 1080
+    })
+    this.load.image('zenAkane02', '/新琴葉姉妹/琴葉茜_キャラ素材/全/02.png')
+    this.load.image('zenAkane03', '/新琴葉姉妹/琴葉茜_キャラ素材/全/03.png')
+    this.load.image('zenAkane04', '/新琴葉姉妹/琴葉茜_キャラ素材/全/04.png')
+    this.load.image('zenAkane05', '/新琴葉姉妹/琴葉茜_キャラ素材/全/05.png')
+    this.load.image('zenAkane09', '/新琴葉姉妹/琴葉茜_キャラ素材/全/09.png')
+    this.load.image('zenAkane10', '/新琴葉姉妹/琴葉茜_キャラ素材/全/10.png')
+    this.load.image('zenAkane12', '/新琴葉姉妹/琴葉茜_キャラ素材/全/12.png')
+    this.load.image('zenAkane19', '/新琴葉姉妹/琴葉茜_キャラ素材/全/19.png')
+    this.load.image('zenAkane28', '/新琴葉姉妹/琴葉茜_キャラ素材/全/28.png')
   }
 
   create() {
-    // 背景
-    this.add.image(0, 0, 'seaside').setOrigin(0, 0).setDisplaySize(1024, 768).setScale(0.73);
-    this.add.image(800, 450, 'zenAkane01');
+      // 背景
+      this.add.image(0, 0, 'seaside').setOrigin(0, 0).setDisplaySize(1024, 768).setScale(0.73);
+    if(state.aoi_kurukuru === 1){
+    // あおいのアニメーション
+          this.anims.create({
+          key: 'dash',
+          frames: this.anims.generateFrameNumbers('aoi_dash', {
+          start: 0,   // 開始フレーム番号
+          end: 7      // 終了フレーム番号（画像による）
+      }),
+        frameRate: 10,   // 毎秒フレーム数
+        repeat: -1       // -1で無限ループ
+      });
+        const aoi = this.add.sprite(620, 280, 'aoi_dash').setScale(0.14);
+        aoi.play('dash');
+      }
+
+    // 茜の立ち絵画像を管理
+    const akaneSprites: { [key: string]: Phaser.GameObjects.Image } = {
+      normal: this.add.image(800, 450, 'zenAkane01').setVisible(false), // 通常5
+      smile: this.add.image(800, 450, 'zenAkane02').setVisible(false),  // 6
+      angry: this.add.image(800, 450, 'zenAkane03').setVisible(false),  // 3
+      sad: this.add.image(800, 450, 'zenAkane04').setVisible(false),    // 4
+      happy: this.add.image(800, 450, 'zenAkane05').setVisible(false),  // 8
+      love: this.add.image(800, 450, 'zenAkane10').setVisible(false),   // 9
+      bigLove: this.add.image(800, 450, 'zenAkane09').setVisible(false),// 10
+      teehee: this.add.image(800, 450, 'zenAkane12').setVisible(false), // 7
+      bitterSmile: this.add.image(800, 450, 'zenAkane19').setVisible(false), // 2
+      kill: this.add.image(800, 450, 'zenAkane28').setVisible(false),   // 1
+    };
+    // 初期は通常
+    akaneSprites.normal.setVisible(true);
 
     // テキストボックス
     const boxWidth = 1000;
@@ -84,6 +127,12 @@ export default class akaneScene2 extends Phaser.Scene {
         replyText.setText("あなた: " + userText + '\n茜: 考え中...');
         input.value = '';
 
+        // 「ゲームしよう」と入力されたらゲーム画面に遷移
+        if (userText.replace(/\s/g, '').includes('ゲームしよう')) {
+          this.scene.start('gameScene');
+          return;
+        }
+
         let akaneReply: string;
         if (isFirst) {
           akaneReply = await akaneGeminiInit(userText);
@@ -108,6 +157,33 @@ export default class akaneScene2 extends Phaser.Scene {
 
         // グローバル更新
         akaneAffinity = affinity;
+
+        // === ここから立ち絵切り替え ===
+        Object.values(akaneSprites).forEach(sprite => sprite.setVisible(false));
+        if (akaneAffinity >= 10) {
+          akaneSprites.bigLove.setVisible(true);
+        } else if (akaneAffinity === 9) {
+          akaneSprites.love.setVisible(true);
+        } else if (akaneAffinity === 8) {
+          akaneSprites.happy.setVisible(true);
+        } else if (akaneAffinity === 7) {
+          akaneSprites.teehee.setVisible(true);
+        } else if (akaneAffinity === 6) {
+          akaneSprites.smile.setVisible(true);
+        } else if (akaneAffinity === 5) {
+          akaneSprites.normal.setVisible(true);
+        } else if (akaneAffinity === 4) {
+          akaneSprites.sad.setVisible(true);
+        } else if (akaneAffinity === 3) {
+          akaneSprites.angry.setVisible(true);
+        } else if (akaneAffinity === 2) {
+          akaneSprites.bitterSmile.setVisible(true);
+        } else if (akaneAffinity === 1) {
+          akaneSprites.kill.setVisible(true);
+        } else {
+          akaneSprites.normal.setVisible(true);
+        }
+        // === ここまで立ち絵切り替え ===
 
         // 強制的に [好感度〇] メッセージ形式で表示
         replyText.setText(`あなた: ${userText}\n茜: [好感度${akaneAffinity}] ${message}`);

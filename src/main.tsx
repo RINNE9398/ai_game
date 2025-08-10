@@ -7,6 +7,9 @@ import plologue from './scenes/plologue.ts'
 import selection from './scenes/selection.ts'
 import akaneScene from './scenes/akaneScene.ts'
 import akaneScene2 from './scenes/akaneScene2.ts'
+import gameScene from './scenes/gameScene.ts'
+import gameScene2 from './scenes/gameScene2.ts'
+import GameOverScene from './scenes/gameOverScene.ts'
 
 const config = {
   type: Phaser.AUTO,
@@ -20,6 +23,9 @@ const config = {
     selection,
     akaneScene,
     akaneScene2,
+    gameScene,
+    gameScene2,
+    GameOverScene
   ],//ここにシーンを追加していきシーン側でthis scene start("")で読み込み
   backgroundColor: '#028af8',// 背景色
     scale: {
@@ -30,11 +36,11 @@ const config = {
     target: 60,// フレームレート
     forceSetTimeOut: true
   },
-  Physics: {
+  physics: {
     default: "arcade",
     arcade: {
       debug: false,
-      gravity: {y: 500}
+      gravity: {x:-100, y: 400}
     }
   }
 }
